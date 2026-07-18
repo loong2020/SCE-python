@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sce"
+version = "1.1.4"
+description = "Stepwise Clustered Ensemble (SCE) - Python port of the R SCE package"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [
+    { name = "Kailong Li", email = "lkl98509509@gmail.com" }
+]
+keywords = ["machine-learning", "ensemble", "hydrology", "environmental-modeling"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.20",
+    "pandas>=1.2",
+    "scipy>=1.6",
+    "joblib>=1.0",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.3"]
+rdata = ["pyreadr>=0.4"]
+tutorial = [
+    "matplotlib>=3.3",
+    "pyreadr>=0.4",
+]
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.3",
+    "pyreadr>=0.4",
+]
+
+[project.urls]
+Homepage = "https://doi.org/10.5194/hess-25-4947-2021"
+Source = "https://github.com/loong2020/Stepwise-Clustered-Ensemble"
+
+[tool.setuptools.packages.find]
+include = ["sce*"]
+exclude = ["Tutorial*", "tests*", "examples*"]
+
+[tool.setuptools.package-data]
+sce = ["data/*.rda", "data/*.csv"]
+
+[tool.uv]
+package = true
